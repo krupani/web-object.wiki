@@ -6,8 +6,8 @@
   * This method assumes element is present in the dom and only checks visibility
   * Will throw an error if element is absent from dom (use element_is_present method for this case)
 - Parameters :
-  * WebElement object (you can pass a web object defined using element method or element found using find_element)
-  * Locator hash ({:id => 'some_id'})
+  * WebElement object or locator of element    
+_(you can pass a web object defined using element method in page class **OR** element object found using find_element **OR** simply pass locator like {:id => 'some_id'} )_   
 - Returns
   * true - if the element is visible
   * false - if the element is not visible
@@ -34,8 +34,8 @@ expect(element_is_visible(:id => 'fuzz')).to be true
   * This method assumes element is present in the dom and only checks invisibility or hidden condition
   * Will throw an error if element is absent from dom (use element_is_present / element_is_absent method for this case)
 - Parameters :
-  * WebElement object (you can pass a web object defined using element method or element found using find_element)
-  * Locator hash ({:id => 'some_id'})
+  * WebElement object or locator of element    
+_(you can pass a web object defined using element method in page class **OR** element object found using find_element **OR** simply pass locator like {:id => 'some_id'} )_    
 - Returns
   * true - if the element is invisible or hidden
   * false - if the element is not visible
@@ -63,8 +63,8 @@ expect(element_is_invisible(:id => 'fuzz')).to be false
   * This method assumes element is present in the dom and only checks if it is enabled
   * Will throw an error if element is absent from dom (use element_is_present method for this case)
 - Parameters :
-  * WebElement object (you can pass a web object defined using element method or element found using find_element)
-  * Locator hash ({:id => 'some_id'})
+  * WebElement object or locator of element    
+_(you can pass a web object defined using element method in page class **OR** element object found using find_element **OR** simply pass locator like {:id => 'some_id'} )_   
 - Returns
   * true - if the element is enabled
   * false - if the element is not disabled
@@ -92,8 +92,8 @@ expect(element_is_enabled(:id => 'fuzz')).to be true
   * This method assumes element is present in the dom and only checks if it is disabled
   * Will throw an error if element is absent from dom (use element_is_present method for this case)
 - Parameters :
-  * WebElement object (you can pass a web object defined using element method or element found using find_element)
-  * Locator hash ({:id => 'some_id'})
+  * WebElement object or locator of element    
+_(you can pass a web object defined using element method in page class **OR** element object found using find_element **OR** simply pass locator like {:id => 'some_id'} )_   
 - Returns
   * true - if the element is disabled or un-interactable
   * false - if the element is enabled
@@ -123,8 +123,8 @@ expect(element_is_disabled(:id => 'fuzz')).to be true
   * This method assumes element is present in the dom and only checks if it is visible and enabled
   * Will throw an error if element is absent from dom (use element_is_present method for this case)
 - Parameters :
-  * WebElement object (you can pass a web object defined using element method or element found using find_element)
-  * Locator hash ({:id => 'some_id'})
+  * WebElement object or locator of element    
+_(you can pass a web object defined using element method in page class **OR** element object found using find_element **OR** simply pass locator like {:id => 'some_id'} )_   
 - Returns
   * true - if the element is clickable (visible and enabled)
   * false - if the element not clickable (either is invisible or visible but disabled)
