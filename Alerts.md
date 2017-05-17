@@ -1,6 +1,6 @@
 ## Alerts
 
-## <a name="visible"></a> alert_present? :eyes:  
+## <a name="present"></a> alert_present? :eyes:  
     This method makes checks if alert is present on page.     
 - Returns
   * true - if the alert is present
