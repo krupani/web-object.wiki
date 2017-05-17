@@ -11,4 +11,9 @@
     - [element_is_clickable](https://github.com/krupani/web-object/wiki/Element-Interactions#click)
     - [element_is_present](https://github.com/krupani/web-object/wiki/Element-Interactions#present)
     - [element_is_absent](https://github.com/krupani/web-object/wiki/Element-Interactions#absent)
-  - [Element Properties (attributes / count)](#)   
+  - [Element Properties](https://github.com/krupani/web-object/wiki/Element-Properties)
+    - [attribute_is_present](https://github.com/krupani/web-object/wiki/Element-Properties#attribute_present)
+    - [attribute_is_absent](https://github.com/krupani/web-object/wiki/Element-Properties#attribute_absent)
+    - [attribute_to_match](https://github.com/krupani/web-object/wiki/Element-Properties#attribute_match)
+    - [attribute_to_contain](https://github.com/krupani/web-object/wiki/Element-Properties#attribute_contain)
+   
