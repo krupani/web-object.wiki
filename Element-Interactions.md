@@ -106,7 +106,7 @@ class Login < WebObject
     username_field.send_keys(username)
     password_field.send_keys(password)
     wait = Selenium::WebDriver::Wait.new(:timeout => 10)
-    wait.until{element_is_clickable(:id => 'login_button')}
+    wait.until{element_is_clickable(login_button)}
     login_button.click
   end
 end  
