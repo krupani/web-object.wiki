@@ -1,7 +1,7 @@
 # Element Interactions  
   
 ## <a name="visible"></a> element_is_visible :eyes:  
-    This method assumes the element is present on the page(DOM) and checks its visibility on the page.   
+>**This method assumes the element is present on the page(DOM) and checks its visibility on the page.**   
 - Parameters :
   * WebElement object or locator of element    
 _(you can pass a web object defined using element method in page class **OR** element object found using find_element **OR** simply pass locator like {:id => 'some_id'} )_   
@@ -12,7 +12,7 @@ _(you can pass a web object defined using element method in page class **OR** el
   
     
 ## <a name="invisible"></a> element_is_invisible :eyes:  
-    This method assumes the element is present on the page(DOM) and checks if its hidden on the page.      
+>**This method assumes the element is present on the page(DOM) and checks if its hidden on the page.**      
 - Parameters :
   * WebElement object or locator of element    
 _(you can pass a web object defined using element method in page class **OR** element object found using find_element **OR** simply pass locator like {:id => 'some_id'} )_    
@@ -23,7 +23,7 @@ _(you can pass a web object defined using element method in page class **OR** el
     
     
 ## <a name="enabled"></a> element_is_enabled :eyes:  
-    This method assumes the element is present on the page(DOM) and checks if its enabled on the page.    
+>**This method assumes the element is present on the page(DOM) and checks if its enabled on the page.**    
 - Parameters :
   * WebElement object or locator of element    
 _(you can pass a web object defined using element method in page class **OR** element object found using find_element **OR** simply pass locator like {:id => 'some_id'} )_   
@@ -34,7 +34,7 @@ _(you can pass a web object defined using element method in page class **OR** el
     
     
 ## <a name="disabled"></a> element_is_disabled :eyes:  
-    This method assumes the element is present on the page(DOM) and checks if its disabled on the page.   
+>**This method assumes the element is present on the page(DOM) and checks if its disabled on the page.**   
 - Parameters :
   * WebElement object or locator of element    
 _(you can pass a web object defined using element method in page class **OR** element object found using find_element **OR** simply pass locator like {:id => 'some_id'} )_   
@@ -44,9 +44,9 @@ _(you can pass a web object defined using element method in page class **OR** el
 
 
 ## <a name="click"></a> element_is_clickable :eyes:  
-    This method assumes the element is present on the page(DOM) and checks if its clickable on the page.   
-    As per Selenium WebDriver a button or a link can only be clicked if it is visible and enabled.    
-    Hence this condition check both.   
+>**This method assumes the element is present on the page(DOM) and checks if its clickable on the page.**   
+>**As per Selenium WebDriver a button or a link can only be clicked if it is visible and enabled.**    
+>**Hence this condition check both.**   
 - Parameters :
   * WebElement object or locator of element    
 _(you can pass a web object defined using element method in page class **OR** element object found using find_element **OR** simply pass locator like {:id => 'some_id'} )_   
@@ -56,9 +56,9 @@ _(you can pass a web object defined using element method in page class **OR** el
    
    
 ## <a name="present"></a> element_is_present :eyes:  
-    This method makes checks the element is present in the DOM of the page.  
-    (Selenium throws ElementNotFound Exception if we try to locate element not present in DOM).
-    This method is very useful when dynamically elements are inserted into DOM using Ajax requests. 
+>**This method makes checks the element is present in the DOM of the page.**  
+>**(Selenium throws ElementNotFound Exception if we try to locate element not present in DOM).**
+>**This method is very useful when dynamically elements are inserted into DOM using Ajax requests.** 
 - Parameters :
   * Locator hash ({:id => 'some_id'}) 
 - Returns
@@ -67,8 +67,8 @@ _(you can pass a web object defined using element method in page class **OR** el
    
     
 ## <a name="absent"></a> element_is_absent :eyes:  
-    This method makes checks the element is absent from the DOM.   
-    This method is very useful when dynamically elements are removed from DOM using Ajax requests.   
+>**This method makes checks the element is absent from the DOM.**   
+>**This method is very useful when dynamically elements are removed from DOM using Ajax requests.**   
 - Parameters :
   * Locator hash ({:id => 'some_id'})
 - Returns
@@ -79,7 +79,9 @@ _(you can pass a web object defined using element method in page class **OR** el
 ## <a name='usage'> Usage :eyes:
 There are mainly 2 situation where these conditions can be used:    
 1. Waiting for certain condition to become true . 
-2. Asserting the condition to expected value. 
+2. Asserting the condition to expected value.   
+
+>**Note: These methods are mostly useful when Async Javascript, Ajax, Angular changes any element states in the DOM without reloading the page.**
 
 Examples:     
 Waiting for the condition using locator.
