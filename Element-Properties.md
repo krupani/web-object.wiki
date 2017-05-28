@@ -1,10 +1,7 @@
 # Element Properties
 
 ## <a name="attribute_present"></a> attribute_is_present 👀  
-    This method makes checks if an attribute is present in the html tag of an element   
-- Pre condition
-  * This method assumes element is present in the dom and only checks only attribute presence.
-  * Will throw an error if element is absent from dom (use element_is_present method for this case)
+>**This method assumes the element is present on the page(DOM) and checks if a particular attribute inside the element is present.**   
 - Parameters :
   * WebElement object or locator of element    
 _(you can pass a web object defined using element method in page class **OR** element object found using find_element **OR** simply pass locator like {:id => 'some_id'} )_
@@ -12,29 +9,11 @@ _(you can pass a web object defined using element method in page class **OR** el
 - Returns
   * true - if the attribute is present in html tag
   * false - if the attribute is missing
-- Usage
-  * Can be used in waiting for a certain element attribute to be present
-  * Can be used for asserting if a certain element attribute is present
-  * Real time usage can be javascript changing of element attribute assertions and waits
-```
-# How to use for waiting
-wait = Selenium::WebDriver::Wait.new(:timeout => 10)
-wait.until{attribute_is_present(fuzzy_button, 'style')}
-wait.until{attribute_is_present(:id => 'fuzz', 'class')}
-```
-or
-```
-# How to use in case of assertion
-expect(attribute_is_present(fuzzy_button, 'value')).to be true
-expect(attribute_is_present(:id => 'fuzz', 'href')).to be true
-```    
-    
+
     
 ## <a name="attribute_absent"></a> attribute_is_absent 👀  
-    This method makes checks if an attribute is absent from the html tag of an element   
-- Pre condition
-  * This method assumes element is present in the dom and only checks only attribute absence.
-  * Will throw an error if element is absent from dom (use element_is_present method for this case)
+>**This method assumes the element is present on the page(DOM) and checks if a particular attribute inside the element is absent.**   
+
 - Parameters :
   * WebElement object or locator of element    
 _(you can pass a web object defined using element method in page class **OR** element object found using find_element **OR** simply pass locator like {:id => 'some_id'} )_
@@ -42,29 +21,11 @@ _(you can pass a web object defined using element method in page class **OR** el
 - Returns
   * true - if the attribute is absent/missing in html tag
   * false - if the attribute is present
-- Usage
-  * Can be used in waiting for a certain element attribute to be absent / go missing 
-  * Can be used for asserting if a certain element attribute is absent
-  * Real time usage can be javascript changing of element attribute assertions and waits
-
-```
-# How to use for waiting
-wait = Selenium::WebDriver::Wait.new(:timeout => 10)
-wait.until{attribute_is_absent(fuzzy_button, 'style')}
-wait.until{attribute_is_absent(:id => 'fuzz', 'class')}
-```
-or
-```
-# How to use in case of assertion
-expect(attribute_is_absent(fuzzy_button, 'value')).to be true
-expect(attribute_is_absent(:id => 'fuzz', 'href')).to be true
-```       
+     
    
 ## <a name="attribute_match"></a> attribute_to_match 👀  
-    This method makes checks if an attribute is present and matches exact value in the html tag of an element   
-- Pre condition
-  * This method assumes element is present in the dom and only compares attribute value.
-  * Will throw an error if element is absent from dom (use element_is_present method for this case)
+>**This method assumes the element is present on the page(DOM) and checks if a particular attribute inside the element exactly matches a certain value passed as parameter.**   
+
 - Parameters :
   * WebElement object or locator of element    
 _(you can pass a web object defined using element method in page class **OR** element object found using find_element **OR** simply pass locator like {:id => 'some_id'} )_
@@ -73,29 +34,11 @@ _(you can pass a web object defined using element method in page class **OR** el
 - Returns
   * true - if the attribute is present and its value matches the expected value
   * false - if the attribute is missing or if attribute value does not match
-- Usage
-  * Can be used in waiting for a certain element attribute value to change to different value
-  * Can be used for asserting if a certain element attribute value actually changed to expected value
-  * Real time usage can be javascript changing of element attribute values or classes
-```
-# How to use for waiting
-wait = Selenium::WebDriver::Wait.new(:timeout => 10)
-wait.until{attribute_to_match(fuzzy_button, 'class', 'round')}   # Parameter as WebElement
-wait.until{attribute_to_match(:id => 'fuzz', 'class', 'square')}  # Paramter as locator hash
-```
-or
-```
-# How to use in case of assertion
-expect(attribute_to_match(fuzzy_button, 'value', 'automation')).to be true
-expect(attribute_to_match(:id => 'fuzz', 'href', '/en/web/hello-world')).to be true
-```    
+ 
     
     
 ## <a name="attribute_contain"></a> attribute_to_contain 👀  
-    This method makes checks if an attribute is present and contains a sub-string in its value in the html tag of an element   
-- Pre condition
-  * This method assumes element is present in the dom and only checks attribute value for sub-string.
-  * Will throw an error if element is absent from dom (use element_is_present method for this case)
+>**This method assumes the element is present on the page(DOM) and checks if a particular attribute inside the element contains a certain value passed as parameter.**   
 - Parameters :
   * WebElement object or locator of element    
 _(you can pass a web object defined using element method in page class **OR** element object found using find_element **OR** simply pass locator like {:id => 'some_id'} )_
@@ -104,19 +47,55 @@ _(you can pass a web object defined using element method in page class **OR** el
 - Returns
   * true - if the attribute is present and its value contains the expected substring
   * false - if the attribute is missing or if attribute value does not contain the expected substring
-- Usage
-  * Can be used in waiting for a certain element attribute value to change to different value
-  * Can be used for asserting if a certain element attribute value actually changed to expected value
-  * Real time usage can be javascript changing of element attribute values or classes
-```
-# How to use for waiting
+
+
+## <a name='usage'> Usage :eyes:
+There are mainly 2 situation where these conditions can be used:    
+1. Waiting for certain element attribute to change to a different value . 
+2. Asserting the condition to verify element attribute is as expected.    
+>**Note: These conditions are useful when Ajax, Angular or Javascript changes DOM element attributes dynamically without reloading the page.**
+
+Examples:     
+Waiting for the condition using locator.
+```         
 wait = Selenium::WebDriver::Wait.new(:timeout => 10)
-wait.until{attribute_to_contain(fuzzy_button, 'class', 'round')}    # Parameter as WebElement
-wait.until{attribute_to_contain(:id => 'fuzz', 'class', 'square')}  # Paramter as locator hash
-```
-or
-```
-# How to use in case of assertion
-expect(attribute_to_contain(fuzzy_button, 'value', 'automation')).to be true
-expect(attribute_to_contain(:id => 'fuzz', 'href', '/en/web/hello-world')).to be true
+wait.until{attribute_is_present(:id => 'fuzz', 'href')}  
 ```    
+     
+Waiting for condition using web-element.   
+```      
+temp_element = @driver.find_element(:id => 'some_id')
+wait = Selenium::WebDriver::Wait.new(:timeout => 10)
+wait.until{attribute_to_match(:id => 'temp_element', 'class', 'temp')}
+```   
+   
+Waiting for condition inside page class using page-object element.   
+```  
+class Login < WebObject
+  element :username_field, {:id => 'uname'}
+  element :password_field, {:id => 'pwd'}
+  element :login_button, {:css => '.signin'}
+
+  def login_to_portal(username, password)
+    username_field.send_keys(username)
+    password_field.send_keys(password)
+    wait = Selenium::WebDriver::Wait.new(:timeout => 10)
+    wait.until{attribute_is_absent(login_button, 'disabled')}
+    login_button.click
+  end
+end  
+```  
+   
+Waiting for condition using internal waiting method.   
+This helps in saving the trouble of creating a wait object everytime.   
+```   
+waiting(10).until{attribute_contains(temp_element, 'href', 'example.com')}
+waiting(10).until{attribute_to_match(:id => login_button, 'type', 'button')} 
+```  
+
+Asserting if a certain condition has met its expected value
+```
+expect(attribute_is_present(:id => 'fuzz', 'href')).to be true
+expect(attribute_contains(temp_element, 'href', 'example.com')).to be true
+```   
+     
