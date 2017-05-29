@@ -1,6 +1,6 @@
 # Title and URL
 
-## <a name=‘title_match’></a> title_to_match :eyes:
+## <a name='title_match'></a> title_to_match :eyes:
 >**This conditions take a string text as parameter and checks for an exact match with the page title to return boolean true otherwise returns false**   
 - Parameters :
   * String Text     
@@ -8,7 +8,7 @@
   * true - if the page title matches exactly with the passed string text
   * false - if the page title does not match exactly with the passed string text
 
-## <a name=‘title_contain’></a> title_to_contain :eyes:
+## <a name='title_contain'></a> title_to_contain :eyes:
 >**This conditions take a string text as parameter and checks if the page title has the passed parameter as its sub string and to returns boolean true otherwise returns false**   
 - Parameters :
   * String Text     
@@ -17,7 +17,7 @@
   * false - if the page title does not have a substring of the passed string text
 
 
-## <a name=‘url_match’></a> url_to_match :eyes:
+## <a name='url_match'></a> url_to_match :eyes:
 >**This conditions take a string text as parameter and checks for an exact match with the page url to return boolean true otherwise returns false**   
 - Parameters :
   * String Text     
@@ -26,7 +26,7 @@
   * false - if the page url does not match exactly with the passed string text
 
 
-## <a name=‘url_contain’></a> url_to_contain :eyes:
+## <a name='url_contain'></a> url_to_contain :eyes:
 >**This conditions take a string text as parameter and checks if the page url has the passed parameter as its sub string and to returns boolean true otherwise returns false**   
 - Parameters :
   * String Text     
