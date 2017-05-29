@@ -66,7 +66,7 @@ Waiting for condition using web-element.
 ```      
 temp_element = @driver.find_element(:id => 'some_id')
 wait = Selenium::WebDriver::Wait.new(:timeout => 10)
-wait.until{attribute_to_match(:id => 'temp_element', 'class', 'temp')}
+wait.until{attribute_to_match('temp_element', 'class', 'temp')}
 ```   
    
 Waiting for condition inside page class using page-object element.   
