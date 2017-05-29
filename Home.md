@@ -24,3 +24,8 @@
     - [_elements_count_to_be_less_than_](https://github.com/krupani/web-object/wiki/Elements-Count#elements_less)    
     - [_elements_count_to_be_equal_to_](https://github.com/krupani/web-object/wiki/Elements-Count#elements_equal)
     - [_Usage_](https://github.com/krupani/web-object/wiki/Elements-Count#usage)
+  - [Text Conditions](https://github.com/krupani/web-object/wiki/Text-Conditions)   
+    - [_text_to_be_on_page_](https://github.com/krupani/web-object/wiki/Text-Conditions#present)    
+    - [_text_in_element_to_match_](https://github.com/krupani/web-object/wiki/Text-Conditions#present_in_element)    
+    - [_text_in_element_to_contain_](https://github.com/krupani/web-object/wiki/Text-Conditions#included_in_element)
+    - [_Usage_](https://github.com/krupani/web-object/wiki/Text-Conditions#usage)
